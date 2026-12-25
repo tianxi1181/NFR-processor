@@ -627,16 +627,7 @@ function NFR_GUI()
         outPath = fullfile(p, f);
         nSlices = size(dataToSave, 3);
 
-        for ii = 1:nSlices
-            sliceData = dataToSave(:,:,ii);
-            sliceData(sliceData < 0) = 0;
-            slice16 = uint16(round(sliceData * 65535));
-            if ii == 1
-                imwrite(slice16, outPath, 'Compression','none');
-            else
-                imwrite(slice16, outPath, 'WriteMode','append', 'Compression','none');
-            end
-        end
+        writeIJ16(outPath, uint16(round(max(dataToSave,0)*65535)), srcFullPath);
 
         msgbox(sprintf('Saved %d frame(s) to:\n%s', nSlices, outPath), ...
             'NFR - Save Complete');
@@ -1106,3 +1097,4 @@ function NFR_GUI()
     drawnow;
 
 end % End of NFR_GUI
+
